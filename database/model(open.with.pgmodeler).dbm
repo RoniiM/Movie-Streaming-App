@@ -1,0 +1,1001 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+CAUTION: Do not modify this file unless you know what you are doing.
+ Unexpected results may occur if the code is changed deliberately.
+-->
+<dbmodel pgmodeler-ver="1.0.3" use-changelog="false" last-position="0,0" last-zoom="0.65" max-obj-count="18"
+	 default-schema="public" default-owner="postgres"
+	 layers="Default layer"
+	 active-layers="0"
+	 layer-name-colors="#000000"
+	 layer-rect-colors="#b4b4b4"
+	 show-layer-names="false" show-layer-rects="false">
+<role name="pg_database_owner"
+ inherit="true"
+ password="********"
+ sql-disabled="true">
+</role>
+
+<role name="chady_geo"
+ inherit="true"
+ login="true"
+ password="********">
+</role>
+
+<role name="jhonny_morkos"
+ inherit="true"
+ login="true"
+ password="********">
+</role>
+
+<role name="eddy_mike"
+ inherit="true"
+ login="true"
+ password="********">
+</role>
+
+<role name="hr"
+ inherit="true"
+ password="********">
+	<roles names="chady_geo,jhonny_morkos,eddy_mike" role-type="member" />
+</role>
+
+<database name="mubitest" encoding="UTF8" lc-collate="en_US.utf8" lc-ctype="en_US.utf8" is-template="false" allow-conns="true">
+	<role name="postgres"/>
+	<tablespace name="pg_default"/>
+</database>
+
+<schema name="public" layers="0" rect-visible="true" fill-color="#e1e1e1" sql-disabled="true">
+</schema>
+
+<table name="country" layers="0" collapse-mode="1" max-obj-count="3" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="300" y="40"/>
+	<column name="country_code" not-null="true">
+		<type name="character" length="2"/>
+	</column>
+	<column name="name" not-null="true">
+		<type name="character varying" length="100"/>
+	</column>
+	<column name="region">
+		<type name="character varying" length="100"/>
+	</column>
+	<constraint name="country_pkey" type="pk-constr" table="public.country">
+		<columns names="country_code" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="department" layers="0" collapse-mode="1" max-obj-count="2" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="600" y="80"/>
+	<column name="department_id" not-null="true"
+	 identity-type="ALWAYS" start="70" increment="1" min-value="1" max-value="2147483647" cache="1">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="name" not-null="true">
+		<type name="character varying" length="120"/>
+	</column>
+	<constraint name="department_pkey" type="pk-constr" table="public.department">
+		<columns names="department_id" ref-type="src-columns"/>
+	</constraint>
+	<constraint name="department_name_key" type="uq-constr" table="public.department">
+		<columns names="name" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<sequence name="department_department_id_seq" cycle="false" start="70" increment="1" min-value="1" max-value="2147483647" cache="1" sql-disabled="true">
+	<schema name="public"/>
+	<role name="postgres"/>
+</sequence>
+
+<table name="genre" layers="0" collapse-mode="1" max-obj-count="2" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="980" y="40"/>
+	<column name="genre_id" not-null="true"
+	 identity-type="ALWAYS" start="100" increment="1" min-value="1" max-value="2147483647" cache="1">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="name" not-null="true">
+		<type name="character varying" length="80"/>
+	</column>
+	<constraint name="genre_pkey" type="pk-constr" table="public.genre">
+		<columns names="genre_id" ref-type="src-columns"/>
+	</constraint>
+	<constraint name="genre_name_key" type="uq-constr" table="public.genre">
+		<columns names="name" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<sequence name="genre_genre_id_seq" cycle="false" start="100" increment="1" min-value="1" max-value="2147483647" cache="1" sql-disabled="true">
+	<schema name="public"/>
+	<role name="postgres"/>
+</sequence>
+
+<table name="film" layers="0" collapse-mode="1" max-obj-count="12" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1200" y="60"/>
+	<column name="film_id" not-null="true"
+	 identity-type="ALWAYS" start="300" increment="1" min-value="1" max-value="2147483647" cache="1">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="title" not-null="true">
+		<type name="character varying" length="200"/>
+	</column>
+	<column name="release_year">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="runtime_min">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="synopsis">
+		<type name="text" length="0"/>
+	</column>
+	<column name="age_rating">
+		<type name="character varying" length="20"/>
+	</column>
+	<column name="date_added" default-value="CURRENT_TIMESTAMP">
+		<type name="timestamp" length="0"/>
+	</column>
+	<column name="custom_poster_path">
+		<type name="text" length="0"/>
+	</column>
+	<column name="custom_backdrop_path">
+		<type name="text" length="0"/>
+	</column>
+	<column name="tmdb_id">
+		<type name="integer" length="0"/>
+	</column>
+	<constraint name="film_release_year_check" type="ck-constr" table="public.film">
+			<expression> <![CDATA[((release_year >= 1900) AND (release_year <= 2030))]]> </expression>
+	</constraint>
+	<constraint name="film_runtime_min_check" type="ck-constr" table="public.film">
+			<expression> <![CDATA[(runtime_min > 0)]]> </expression>
+	</constraint>
+	<constraint name="film_pkey" type="pk-constr" table="public.film">
+		<columns names="film_id" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<sequence name="film_film_id_seq" cycle="false" start="300" increment="1" min-value="1" max-value="2147483647" cache="1" sql-disabled="true">
+	<schema name="public"/>
+	<role name="postgres"/>
+</sequence>
+
+<table name="film_genre" layers="0" collapse-mode="1" max-obj-count="3" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1720" y="80"/>
+	<column name="film_id" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="genre_id" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<constraint name="film_genre_pkey" type="pk-constr" table="public.film_genre">
+		<columns names="film_id,genre_id" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="film_restriction" layers="0" collapse-mode="1" max-obj-count="9" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="220" y="460"/>
+	<column name="restriction_id" not-null="true"
+	 identity-type="ALWAYS" start="10" increment="1" min-value="1" max-value="2147483647" cache="1">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="film_id" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="restriction_type" not-null="true">
+		<type name="character varying" length="20"/>
+	</column>
+	<column name="min_age">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="country_code">
+		<type name="character" length="2"/>
+	</column>
+	<column name="start_date">
+		<type name="date" length="0"/>
+	</column>
+	<column name="end_date">
+		<type name="date" length="0"/>
+	</column>
+	<column name="reason_note">
+		<type name="text" length="0"/>
+	</column>
+	<constraint name="film_restriction_check" type="ck-constr" table="public.film_restriction">
+			<expression> <![CDATA[((start_date IS NULL) OR (end_date IS NULL) OR (start_date <= end_date))]]> </expression>
+	</constraint>
+	<constraint name="film_restriction_check1" type="ck-constr" table="public.film_restriction">
+			<expression> <![CDATA[((((restriction_type)::text = 'AGE'::text) AND (min_age IS NOT NULL) AND (country_code IS NULL)) OR (((restriction_type)::text = 'COUNTRY'::text) AND (country_code IS NOT NULL) AND (min_age IS NULL)))]]> </expression>
+	</constraint>
+	<constraint name="film_restriction_restriction_type_check" type="ck-constr" table="public.film_restriction">
+			<expression> <![CDATA[((restriction_type)::text = ANY (ARRAY['AGE'::text, 'COUNTRY'::text]))]]> </expression>
+	</constraint>
+	<constraint name="film_restriction_pkey" type="pk-constr" table="public.film_restriction">
+		<columns names="restriction_id" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<sequence name="film_restriction_restriction_id_seq" cycle="false" start="10" increment="1" min-value="1" max-value="2147483647" cache="1" sql-disabled="true">
+	<schema name="public"/>
+	<role name="postgres"/>
+</sequence>
+
+<table name="USER" layers="0" collapse-mode="1" max-obj-count="10" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="740" y="460"/>
+	<column name="user_id" not-null="true"
+	 identity-type="ALWAYS" start="1000" increment="1" min-value="1" max-value="2147483647" cache="1">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="first_name">
+		<type name="character varying" length="100"/>
+	</column>
+	<column name="last_name">
+		<type name="character varying" length="100"/>
+	</column>
+	<column name="email" not-null="true">
+		<type name="character varying" length="200"/>
+	</column>
+	<column name="pass" not-null="true">
+		<type name="character varying" length="200"/>
+	</column>
+	<column name="country_code">
+		<type name="character" length="2"/>
+	</column>
+	<column name="dob" not-null="true">
+		<type name="date" length="0"/>
+	</column>
+	<column name="created_at" not-null="true" default-value="CURRENT_TIMESTAMP">
+		<type name="timestamp" length="0" precision="0"/>
+	</column>
+	<column name="status" not-null="true" default-value="'active'">
+		<type name="character varying" length="20"/>
+	</column>
+	<constraint name="USER_status_check" type="ck-constr" table="public.&quot;USER&quot;">
+			<expression> <![CDATA[((status)::text = ANY (ARRAY['active'::text, 'disabled'::text, 'deleted'::text]))]]> </expression>
+	</constraint>
+	<constraint name="USER_pkey" type="pk-constr" table="public.&quot;USER&quot;">
+		<columns names="user_id" ref-type="src-columns"/>
+	</constraint>
+	<constraint name="USER_email_key" type="uq-constr" table="public.&quot;USER&quot;">
+		<columns names="email" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<sequence name="USER_user_id_seq" cycle="false" start="1000" increment="1" min-value="1" max-value="2147483647" cache="1" sql-disabled="true">
+	<schema name="public"/>
+	<role name="postgres"/>
+</sequence>
+
+<table name="device" layers="0" collapse-mode="1" max-obj-count="3" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1160" y="460"/>
+	<column name="device_id" not-null="true"
+	 identity-type="ALWAYS" start="40" increment="1" min-value="1" max-value="2147483647" cache="1">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="user_id" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="device_type" not-null="true">
+		<type name="character varying" length="60"/>
+	</column>
+	<constraint name="device_pkey" type="pk-constr" table="public.device">
+		<columns names="device_id" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<sequence name="device_device_id_seq" cycle="false" start="40" increment="1" min-value="1" max-value="2147483647" cache="1" sql-disabled="true">
+	<schema name="public"/>
+	<role name="postgres"/>
+</sequence>
+
+<table name="review" layers="0" collapse-mode="1" max-obj-count="7" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1540" y="780"/>
+	<column name="review_id" not-null="true"
+	 identity-type="ALWAYS" start="60" increment="1" min-value="1" max-value="2147483647" cache="1">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="user_id" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="film_id" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="rating" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="review_text">
+		<type name="text" length="0"/>
+	</column>
+	<column name="created_at" default-value="CURRENT_TIMESTAMP">
+		<type name="timestamp" length="0" precision="0"/>
+	</column>
+	<constraint name="review_rating_check" type="ck-constr" table="public.review">
+			<expression> <![CDATA[((rating >= 1) AND (rating <= 5))]]> </expression>
+	</constraint>
+	<constraint name="review_pkey" type="pk-constr" table="public.review">
+		<columns names="review_id" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<sequence name="review_review_id_seq" cycle="false" start="60" increment="1" min-value="1" max-value="2147483647" cache="1" sql-disabled="true">
+	<schema name="public"/>
+	<role name="postgres"/>
+</sequence>
+
+<table name="staff" layers="0" collapse-mode="1" max-obj-count="6" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1660" y="460"/>
+	<column name="staff_id" not-null="true"
+	 identity-type="ALWAYS" start="80" increment="1" min-value="1" max-value="2147483647" cache="1">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="department_id" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="name" not-null="true">
+		<type name="character varying" length="150"/>
+	</column>
+	<column name="email">
+		<type name="character varying" length="254"/>
+	</column>
+	<column name="role_title">
+		<type name="character varying" length="120"/>
+	</column>
+	<constraint name="staff_pkey" type="pk-constr" table="public.staff">
+		<columns names="staff_id" ref-type="src-columns"/>
+	</constraint>
+	<constraint name="staff_email_key" type="uq-constr" table="public.staff">
+		<columns names="email" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<sequence name="staff_staff_id_seq" cycle="false" start="80" increment="1" min-value="1" max-value="2147483647" cache="1" sql-disabled="true">
+	<schema name="public"/>
+	<role name="postgres"/>
+</sequence>
+
+<table name="subscription" layers="0" collapse-mode="1" max-obj-count="9" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="240" y="860"/>
+	<column name="subscription_id" not-null="true"
+	 identity-type="ALWAYS" start="30" increment="1" min-value="1" max-value="2147483647" cache="1">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="user_id" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="status" not-null="true" default-value="'active'">
+		<type name="character varying" length="20"/>
+	</column>
+	<column name="price" not-null="true">
+		<type name="numeric" length="10" precision="2"/>
+	</column>
+	<column name="billing_period" not-null="true">
+		<type name="character varying" length="10"/>
+	</column>
+	<column name="start_date" not-null="true" default-value="CURRENT_DATE">
+		<type name="date" length="0"/>
+	</column>
+	<column name="end_date">
+		<type name="date" length="0"/>
+	</column>
+	<column name="renew_on">
+		<type name="date" length="0"/>
+	</column>
+	<constraint name="subscription_status_check" type="ck-constr" table="public.subscription">
+			<expression> <![CDATA[((status)::text = ANY (ARRAY['active'::text, 'canceled'::text, 'payment_due'::text]))]]> </expression>
+	</constraint>
+	<constraint name="subscription_billing_period_check" type="ck-constr" table="public.subscription">
+			<expression> <![CDATA[((billing_period)::text = ANY (ARRAY['month'::text, 'year'::text]))]]> </expression>
+	</constraint>
+	<constraint name="subscription_price_check" type="ck-constr" table="public.subscription">
+			<expression> <![CDATA[(price >= (0)::numeric)]]> </expression>
+	</constraint>
+	<constraint name="subscription_pkey" type="pk-constr" table="public.subscription">
+		<columns names="subscription_id" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<sequence name="subscription_subscription_id_seq" cycle="false" start="30" increment="1" min-value="1" max-value="2147483647" cache="1" sql-disabled="true">
+	<schema name="public"/>
+	<role name="postgres"/>
+</sequence>
+
+<table name="viewing" layers="0" collapse-mode="1" max-obj-count="7" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="720" y="940"/>
+	<column name="viewing_id" not-null="true"
+	 identity-type="ALWAYS" start="50" increment="1" min-value="1" max-value="2147483647" cache="1">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="user_id" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="film_id" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="device_id">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="started_at" default-value="CURRENT_TIMESTAMP">
+		<type name="timestamp" length="0" precision="0"/>
+	</column>
+	<column name="completed_at">
+		<type name="timestamp" length="0" precision="0"/>
+	</column>
+	<constraint name="viewing_pkey" type="pk-constr" table="public.viewing">
+		<columns names="viewing_id" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<sequence name="viewing_viewing_id_seq" cycle="false" start="50" increment="1" min-value="1" max-value="2147483647" cache="1" sql-disabled="true">
+	<schema name="public"/>
+	<role name="postgres"/>
+</sequence>
+
+<table name="watchlist" layers="0" collapse-mode="1" max-obj-count="3" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1240" y="940"/>
+	<column name="user_id" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="film_id" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="added_at" default-value="CURRENT_TIMESTAMP">
+		<type name="timestamp" length="0" precision="0"/>
+	</column>
+	<constraint name="watchlist_pkey" type="pk-constr" table="public.watchlist">
+		<columns names="user_id,film_id" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<function name="is_subscription_active"
+		window-func="false"
+		returns-setof="false"
+		behavior-type="CALLED ON NULL INPUT"
+		function-type="VOLATILE"
+		security-type="SECURITY INVOKER"
+		parallel-type="PARALLEL UNSAFE"
+		execution-cost="100"
+		row-amount="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<language name="plpgsql"/>
+	<return-type>
+	<type name="boolean" length="0"/>
+	</return-type>
+	<parameter name="p_user_id">
+		<type name="integer" length="0"/>
+	</parameter>
+	<definition> <![CDATA[DECLARE
+    v_is_active BOOLEAN;
+BEGIN
+    SELECT s.status = 'active' AND s.end_date >= CURRENT_DATE
+    INTO v_is_active
+    FROM subscription s
+    WHERE s.user_id = p_user_id;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'No subscription found for this user';
+    END IF;
+
+    RETURN v_is_active;
+END;]]> </definition>
+</function>
+
+<function name="get_user_age"
+		window-func="false"
+		returns-setof="false"
+		behavior-type="CALLED ON NULL INPUT"
+		function-type="VOLATILE"
+		security-type="SECURITY INVOKER"
+		parallel-type="PARALLEL UNSAFE"
+		execution-cost="100"
+		row-amount="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<language name="plpgsql"/>
+	<return-type>
+	<type name="integer" length="0"/>
+	</return-type>
+	<parameter name="p_user_id">
+		<type name="integer" length="0"/>
+	</parameter>
+	<definition> <![CDATA[DECLARE
+    v_age INTEGER;
+BEGIN
+    SELECT EXTRACT(YEAR FROM AGE(CURRENT_DATE, dob))
+    INTO v_age
+    FROM "USER"
+    WHERE user_id = p_user_id;
+	
+	IF NOT FOUND THEN
+	RAISE EXCEPTION 'User with ID % not found',p_user_id;
+	END IF;
+    
+    RETURN v_age;
+END;]]> </definition>
+</function>
+
+<function name="get_subscription_days_remaining"
+		window-func="false"
+		returns-setof="false"
+		behavior-type="CALLED ON NULL INPUT"
+		function-type="VOLATILE"
+		security-type="SECURITY INVOKER"
+		parallel-type="PARALLEL UNSAFE"
+		execution-cost="100"
+		row-amount="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<language name="plpgsql"/>
+	<return-type>
+	<type name="integer" length="0"/>
+	</return-type>
+	<parameter name="p_user_id">
+		<type name="integer" length="0"/>
+	</parameter>
+	<definition> <![CDATA[DECLARE
+    v_days INTEGER;
+BEGIN
+    SELECT (s.end_date - CURRENT_DATE)
+    INTO v_days
+    FROM subscription s
+    WHERE s.user_id = p_user_id;
+    
+	IF NOT FOUND THEN
+	RAISE EXCEPTION 'User with ID % not found.',p_user_id;
+	END IF;
+	
+	IF v_days < 0 THEN
+	RAISE EXCEPTION 'Subscription Expired!';
+	END IF;
+	
+    RETURN v_days;
+END;]]> </definition>
+</function>
+
+<procedure name="renew_subscription" security-type="SECURITY INVOKER">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<language name="plpgsql"/>
+	<parameter name="p_user_id">
+		<type name="integer" length="0"/>
+	</parameter>
+	<definition> <![CDATA[DECLARE
+    v_billing_period VARCHAR(10);
+    v_new_end_date DATE;
+BEGIN
+    -- Get billing period
+    SELECT billing_period INTO v_billing_period
+    FROM subscription
+    WHERE user_id = p_user_id;
+    
+    -- Check if subscription exists
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'No subscription found for user %', p_user_id;
+    END IF;
+    
+    -- Calculate new end date
+    IF v_billing_period = 'month' THEN
+        v_new_end_date := CURRENT_DATE + INTERVAL '1 month';
+    ELSE
+        v_new_end_date := CURRENT_DATE + INTERVAL '1 year';
+    END IF;
+    
+    -- Update subscription
+    UPDATE subscription
+    SET 
+        status = 'active',
+        start_date = CURRENT_DATE,
+        end_date = v_new_end_date,
+        renew_on = v_new_end_date + INTERVAL '1 day'
+    WHERE user_id = p_user_id;
+    
+    RAISE NOTICE 'Subscription renewed for user %. New end date: %', p_user_id, v_new_end_date;
+END;]]> </definition>
+</procedure>
+
+<procedure name="cancel_subscription" security-type="SECURITY INVOKER">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<language name="plpgsql"/>
+	<parameter name="p_user_id">
+		<type name="integer" length="0"/>
+	</parameter>
+	<definition> <![CDATA[BEGIN
+    -- Check if subscription exists
+    IF NOT EXISTS (SELECT 1 FROM subscription WHERE user_id = p_user_id) THEN
+        RAISE EXCEPTION 'No subscription found for user %', p_user_id;
+    END IF;
+    
+    -- Cancel subscription
+    UPDATE subscription
+    SET 
+        status = 'canceled',
+        renew_on = NULL
+    WHERE user_id = p_user_id;
+    
+    RAISE NOTICE 'Subscription canceled for user %', p_user_id;
+END;]]> </definition>
+</procedure>
+
+<procedure name="expire_old_subscriptions" security-type="SECURITY INVOKER">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<language name="plpgsql"/>
+	<definition> <![CDATA[DECLARE
+    v_count INTEGER;
+BEGIN
+
+    UPDATE subscription
+    SET status = 'payment_due'
+    WHERE status = 'active' 
+    AND end_date < CURRENT_DATE;
+    
+    GET DIAGNOSTICS v_count = ROW_COUNT;
+    RAISE NOTICE 'Expired % subscriptions', v_count;
+END;]]> </definition>
+</procedure>
+
+<index name="idx_film_title" table="public.film"
+	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 index-type="btree" factor="90">
+		<idxelement use-sorting="false">
+			<column name="title"/>
+		</idxelement>
+</index>
+
+<index name="idx_film_release_year" table="public.film"
+	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 index-type="btree" factor="90">
+		<idxelement use-sorting="false">
+			<column name="release_year"/>
+		</idxelement>
+</index>
+
+<index name="idx_film_tmdb_id" table="public.film"
+	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 index-type="btree" factor="90">
+		<idxelement use-sorting="false">
+			<column name="tmdb_id"/>
+		</idxelement>
+	<predicate> <![CDATA[tmdb_id IS NOT NULL]]> </predicate>
+</index>
+
+<index name="idx_user_country_code" table="public.&quot;USER&quot;"
+	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 index-type="btree" factor="90">
+		<idxelement use-sorting="false">
+			<column name="country_code"/>
+		</idxelement>
+</index>
+
+<index name="idx_user_dob" table="public.&quot;USER&quot;"
+	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 index-type="btree" factor="90">
+		<idxelement use-sorting="false">
+			<column name="dob"/>
+		</idxelement>
+</index>
+
+<index name="idx_review_film_rating" table="public.review"
+	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 index-type="btree" factor="90">
+		<idxelement use-sorting="false">
+			<column name="film_id"/>
+		</idxelement>
+		<idxelement use-sorting="false">
+			<column name="rating"/>
+		</idxelement>
+</index>
+
+<index name="idx_film_genre_genre_id" table="public.film_genre"
+	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 index-type="btree" factor="90">
+		<idxelement use-sorting="false">
+			<column name="genre_id"/>
+		</idxelement>
+		<idxelement use-sorting="false">
+			<column name="film_id"/>
+		</idxelement>
+</index>
+
+<index name="idx_restriction_age" table="public.film_restriction"
+	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 index-type="btree" factor="90">
+		<idxelement use-sorting="false">
+			<column name="restriction_type"/>
+		</idxelement>
+		<idxelement use-sorting="false">
+			<column name="min_age"/>
+		</idxelement>
+	<predicate> <![CDATA[restriction_type::text = 'AGE'::text]]> </predicate>
+</index>
+
+<index name="idx_restriction_country" table="public.film_restriction"
+	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 index-type="btree" factor="90">
+		<idxelement use-sorting="false">
+			<column name="restriction_type"/>
+		</idxelement>
+		<idxelement use-sorting="false">
+			<column name="country_code"/>
+		</idxelement>
+	<predicate> <![CDATA[restriction_type::text = 'COUNTRY'::text]]> </predicate>
+</index>
+
+<constraint name="film_genre_film_id_fkey" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="CASCADE" del-action="CASCADE" ref-table="public.film" table="public.film_genre">
+	<columns names="film_id" ref-type="src-columns"/>
+	<columns names="film_id" ref-type="dst-columns"/>
+</constraint>
+
+<constraint name="film_genre_genre_id_fkey" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="CASCADE" del-action="RESTRICT" ref-table="public.genre" table="public.film_genre">
+	<columns names="genre_id" ref-type="src-columns"/>
+	<columns names="genre_id" ref-type="dst-columns"/>
+</constraint>
+
+<constraint name="film_restriction_film_id_fkey" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="CASCADE" del-action="CASCADE" ref-table="public.film" table="public.film_restriction">
+	<columns names="film_id" ref-type="src-columns"/>
+	<columns names="film_id" ref-type="dst-columns"/>
+</constraint>
+
+<constraint name="film_restriction_country_code_fkey" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="CASCADE" del-action="NO ACTION" ref-table="public.country" table="public.film_restriction">
+	<columns names="country_code" ref-type="src-columns"/>
+	<columns names="country_code" ref-type="dst-columns"/>
+</constraint>
+
+<constraint name="USER_country_code_fkey" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="CASCADE" del-action="NO ACTION" ref-table="public.country" table="public.&quot;USER&quot;">
+	<columns names="country_code" ref-type="src-columns"/>
+	<columns names="country_code" ref-type="dst-columns"/>
+</constraint>
+
+<constraint name="device_user_id_fkey" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="CASCADE" del-action="CASCADE" ref-table="public.&quot;USER&quot;" table="public.device">
+	<columns names="user_id" ref-type="src-columns"/>
+	<columns names="user_id" ref-type="dst-columns"/>
+</constraint>
+
+<constraint name="review_user_id_fkey" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="CASCADE" del-action="CASCADE" ref-table="public.&quot;USER&quot;" table="public.review">
+	<columns names="user_id" ref-type="src-columns"/>
+	<columns names="user_id" ref-type="dst-columns"/>
+</constraint>
+
+<constraint name="review_film_id_fkey" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="CASCADE" del-action="CASCADE" ref-table="public.film" table="public.review">
+	<columns names="film_id" ref-type="src-columns"/>
+	<columns names="film_id" ref-type="dst-columns"/>
+</constraint>
+
+<constraint name="staff_department_id_fkey" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="CASCADE" del-action="RESTRICT" ref-table="public.department" table="public.staff">
+	<columns names="department_id" ref-type="src-columns"/>
+	<columns names="department_id" ref-type="dst-columns"/>
+</constraint>
+
+<constraint name="subscription_user_id_fkey" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="CASCADE" del-action="CASCADE" ref-table="public.&quot;USER&quot;" table="public.subscription">
+	<columns names="user_id" ref-type="src-columns"/>
+	<columns names="user_id" ref-type="dst-columns"/>
+</constraint>
+
+<constraint name="viewing_user_id_fkey" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="CASCADE" del-action="CASCADE" ref-table="public.&quot;USER&quot;" table="public.viewing">
+	<columns names="user_id" ref-type="src-columns"/>
+	<columns names="user_id" ref-type="dst-columns"/>
+</constraint>
+
+<constraint name="viewing_film_id_fkey" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="CASCADE" del-action="CASCADE" ref-table="public.film" table="public.viewing">
+	<columns names="film_id" ref-type="src-columns"/>
+	<columns names="film_id" ref-type="dst-columns"/>
+</constraint>
+
+<constraint name="viewing_device_id_fkey" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="CASCADE" del-action="SET NULL" ref-table="public.device" table="public.viewing">
+	<columns names="device_id" ref-type="src-columns"/>
+	<columns names="device_id" ref-type="dst-columns"/>
+</constraint>
+
+<constraint name="watchlist_user_id_fkey" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="CASCADE" del-action="CASCADE" ref-table="public.&quot;USER&quot;" table="public.watchlist">
+	<columns names="user_id" ref-type="src-columns"/>
+	<columns names="user_id" ref-type="dst-columns"/>
+</constraint>
+
+<constraint name="watchlist_film_id_fkey" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="CASCADE" del-action="CASCADE" ref-table="public.film" table="public.watchlist">
+	<columns names="film_id" ref-type="src-columns"/>
+	<columns names="film_id" ref-type="dst-columns"/>
+</constraint>
+
+<relationship name="has" type="relfk" layers="0"
+	 custom-color="#aa0000"
+	 src-table="public.film_genre"
+	 dst-table="public.film" reference-fk="film_genre_film_id_fkey"
+	 src-required="false" dst-required="true">
+	<label ref-type="name-label">
+		<position x="4.1295" y="-4.57928"/>
+	</label>
+</relationship>
+
+<relationship name="rel_film_genre_genre" type="relfk" layers="0"
+	 custom-color="#ef5bae"
+	 src-table="public.film_genre"
+	 dst-table="public.genre" reference-fk="film_genre_genre_id_fkey"
+	 src-required="false" dst-required="true">
+	<label ref-type="name-label">
+		<position x="-91.4205" y="0.0470102"/>
+	</label>
+</relationship>
+
+<relationship name="follows" type="relfk" layers="0"
+	 custom-color="#11ab73"
+	 src-table="public.film_restriction"
+	 dst-table="public.film" reference-fk="film_restriction_film_id_fkey"
+	 src-required="false" dst-required="true">
+	<label ref-type="name-label">
+		<position x="108.63" y="-111.167"/>
+	</label>
+</relationship>
+
+<relationship name="subject to" type="relfk" layers="0"
+	 custom-color="#0fad2d"
+	 src-table="public.film_restriction"
+	 dst-table="public.country" reference-fk="film_restriction_country_code_fkey"
+	 src-required="false" dst-required="false">
+	<label ref-type="name-label">
+		<position x="3.44606" y="-13.753"/>
+	</label>
+</relationship>
+
+<relationship name="reside" type="relfk" layers="0"
+	 custom-color="#39b630"
+	 src-table="public.&quot;USER&quot;"
+	 dst-table="public.country" reference-fk="USER_country_code_fkey"
+	 src-required="false" dst-required="false">
+	<label ref-type="name-label">
+		<position x="0.592348" y="-24.1644"/>
+	</label>
+</relationship>
+
+<relationship name="owns" type="relfk" layers="0"
+	 custom-color="#bd2f94"
+	 src-table="public.device"
+	 dst-table="public.&quot;USER&quot;" reference-fk="device_user_id_fkey"
+	 src-required="false" dst-required="true">
+	<label ref-type="name-label">
+		<position x="-10.4205" y="-36.7794"/>
+	</label>
+</relationship>
+
+<relationship name="submits" type="relfk" layers="0"
+	 custom-color="#1efe4f"
+	 src-table="public.review"
+	 dst-table="public.&quot;USER&quot;" reference-fk="review_user_id_fkey"
+	 src-required="false" dst-required="true">
+	<label ref-type="name-label">
+		<position x="161.58" y="67.3192"/>
+	</label>
+</relationship>
+
+<relationship name="receives" type="relfk" layers="0"
+	 custom-color="#0e6222"
+	 src-table="public.review"
+	 dst-table="public.film" reference-fk="review_film_id_fkey"
+	 src-required="false" dst-required="true">
+	<label ref-type="name-label">
+		<position x="73.9573" y="51.147"/>
+	</label>
+</relationship>
+
+<relationship name="is formed of" type="relfk" layers="0"
+	 custom-color="#3fcbc9"
+	 src-table="public.staff"
+	 dst-table="public.department" reference-fk="staff_department_id_fkey"
+	 src-required="false" dst-required="true">
+	<label ref-type="name-label">
+		<position x="307.58" y="135.227"/>
+	</label>
+</relationship>
+
+<relationship name="pays" type="relfk" layers="0"
+	 custom-color="#aa78d1"
+	 src-table="public.subscription"
+	 dst-table="public.&quot;USER&quot;" reference-fk="subscription_user_id_fkey"
+	 src-required="false" dst-required="true">
+	<label ref-type="name-label">
+		<position x="7.0795" y="-36.2126"/>
+	</label>
+</relationship>
+
+<relationship name="view film" type="relfk" layers="0"
+	 custom-color="#a51928"
+	 src-table="public.viewing"
+	 dst-table="public.&quot;USER&quot;" reference-fk="viewing_user_id_fkey"
+	 src-required="false" dst-required="true">
+	<label ref-type="name-label">
+		<position x="-19.746" y="-59.553"/>
+	</label>
+</relationship>
+
+<relationship name="gets viewed" type="relfk" layers="0"
+	 custom-color="#542020"
+	 src-table="public.viewing"
+	 dst-table="public.film" reference-fk="viewing_film_id_fkey"
+	 src-required="false" dst-required="true">
+	<label ref-type="name-label">
+		<position x="-124.998" y="111.147"/>
+	</label>
+</relationship>
+
+<relationship name="used for" type="relfk" layers="0"
+	 custom-color="#00007f"
+	 src-table="public.viewing"
+	 dst-table="public.device" reference-fk="viewing_device_id_fkey"
+	 src-required="false" dst-required="false">
+	<label ref-type="name-label">
+		<position x="-140.783" y="76.9648"/>
+	</label>
+</relationship>
+
+<relationship name="adds to" type="relfk" layers="0"
+	 custom-color="#0933b4"
+	 src-table="public.watchlist"
+	 dst-table="public.&quot;USER&quot;" reference-fk="watchlist_user_id_fkey"
+	 src-required="false" dst-required="true">
+	<label ref-type="name-label">
+		<position x="1.5795" y="-26.362"/>
+	</label>
+</relationship>
+
+<relationship name="is placed" type="relfk" layers="0"
+	 custom-color="#ff5500"
+	 src-table="public.watchlist"
+	 dst-table="public.film" reference-fk="watchlist_film_id_fkey"
+	 src-required="false" dst-required="true">
+	<label ref-type="name-label">
+		<position x="2.63914" y="-8.85299"/>
+	</label>
+</relationship>
+
+<permission>
+	<object name="public" type="schema"/>
+	<roles names="pg_database_owner"/>
+	<privileges create="true" usage="true"/>
+</permission>
+<permission>
+	<object name="public" type="schema"/>
+	<privileges usage="true"/>
+</permission>
+<permission>
+	<object name="public" type="schema"/>
+	<roles names="hr"/>
+	<privileges usage="true"/>
+</permission>
+</dbmodel>

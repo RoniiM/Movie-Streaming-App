@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* Animation for slide-in */
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ================================================
+   HERO SECTION EFFECTS
+   ================================================ */
+
+/* EFFECT #1: Ken Burns Zoom - Cinematic slow zoom */
+@keyframes ken-burns {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.ken-burns-zoom {
+  animation: ken-burns 20s ease-in-out infinite;
+}
+
+/* EFFECT #3: Fade-In on Page Load - Smooth entrance */
+@keyframes hero-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.hero-fade-in {
+  animation: hero-fade-in 1.5s ease-out;
+}
+
+/* EFFECT #4: Text Animation - Staggered slide-in */
+@keyframes slide-in-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  0% {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.text-slide-in-left {
+  animation: slide-in-left 0.8s ease-out;
+}
+
+.text-slide-in-right {
+  animation: slide-in-right 1s ease-out 0.3s backwards;
+}
+
+.text-fade-in-up {
+  animation: fade-in-up 1s ease-out 0.6s backwards;
+}
+
+/* EFFECT #5: Breathing/Pulse - Subtle pulsing overlay */
+@keyframes breathing {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.breathing-overlay {
+  animation: breathing 5s ease-in-out infinite;
+}
+
+/* EFFECT #6: Color Shift Gradient - Ultra-smooth color transitions */
+@keyframes fade-in-out-1 {
+  0% { opacity: 1; }
+  16.66% { opacity: 0.7; }
+  33.33% { opacity: 0; }
+  50% { opacity: 0; }
+  66.66% { opacity: 0; }
+  83.33% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+@keyframes fade-in-out-2 {
+  0% { opacity: 0; }
+  16.66% { opacity: 0.7; }
+  33.33% { opacity: 1; }
+  50% { opacity: 0.7; }
+  66.66% { opacity: 0; }
+  83.33% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes fade-in-out-3 {
+  0% { opacity: 0; }
+  16.66% { opacity: 0; }
+  33.33% { opacity: 0; }
+  50% { opacity: 0.7; }
+  66.66% { opacity: 1; }
+  83.33% { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+
+.color-shift-layer-1 {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(20, 20, 60, 0.5) 100%);
+  animation: fade-in-out-1 24s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: opacity;
+}
+
+.color-shift-layer-2 {
+  background: linear-gradient(135deg, rgba(20, 20, 60, 0.5) 0%, rgba(60, 20, 80, 0.5) 100%);
+  animation: fade-in-out-2 24s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: opacity;
+}
+
+.color-shift-layer-3 {
+  background: linear-gradient(135deg, rgba(60, 20, 80, 0.5) 0%, rgba(20, 40, 100, 0.5) 100%);
+  animation: fade-in-out-3 24s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: opacity;
+}
+
+/* EFFECT #2: Gradient Flow (previous effect) */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hero-gradient-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.5) 20%,
+    rgba(30, 20, 50, 0.4) 40%,
+    rgba(0, 0, 0, 0.5) 60%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+  background-size: 300% 100%;
+  animation: gradient-shift 12s ease-in-out infinite;
+}
